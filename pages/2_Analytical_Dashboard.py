@@ -90,7 +90,7 @@ with k4 :
     st.markdown(f"""
                 <div class = "card">
                     <div class = "kpi-title">Total Transaction</div>
-                    <div class = "kpi-value">{total_transaction:,}M</div>
+                    <div class = "kpi-value">{total_transaction:,}</div>
                 </div>""",
                 unsafe_allow_html=True)
        
