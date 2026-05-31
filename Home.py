@@ -38,7 +38,7 @@ with col2 :
 with col3 : 
     st.markdown("""<div class = "card">
                     <div class = "homecard-title">Machine Learning</div>
-                    <div class = "homecard-text">VReveal behavioral patterns and predictive relationships within the dataset.</div>
+                    <div class = "homecard-text">Reveal behavioral patterns and predictive relationships within the dataset.</div>
                 </div>""",
                 unsafe_allow_html=True)
 
