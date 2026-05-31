@@ -1,0 +1,213 @@
+/* ==========================================================================
+   THEME VARIABLES & GLOBAL APP
+   ========================================================================== */
+:root {
+    /* Theme Colors (Aksen Hijau - Biru Gradient) */
+    --gradient-start: #00C6A8;
+    --gradient-end: #0072FF;
+    --primary-gradient: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    --sidebar-gradient: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
+    
+    /* Light Theme Elements (Main App & Cards Terang) */
+    --app-bg: #F7F9FC;
+    --card-bg-light: #FAFAFA; /* Warna Broken White yang bersih */
+    --text-main: #111827;
+    --text-muted: #64748B;
+    
+    /* Status Colors (Disesuaikan untuk Background Terang) */
+    --color-good: #16A34A; /* Hijau yang sedikit lebih gelap agar kontras */
+    --color-bad: #DC2626;  /* Merah yang sedikit lebih gelap agar kontras */
+    --color-arrow: #0D9488;
+}
+
+.stApp {
+    background-color: var(--app-bg);
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   SIDEBAR STYLES (Terisolasi dari Main Content)
+   ========================================================================== */
+section[data-testid="stSidebar"] {
+    background: var(--sidebar-gradient);
+    border-right: none;
+}
+
+section[data-testid="stSidebar"] .stMarkdown,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] a {
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+.main-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   CARDS & CONTAINERS
+   ========================================================================== */
+
+.card {
+    background-color: var(--card-bg-light);
+    padding: 22px;
+    border-radius: 18px;
+    color: var(--text-main);
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+    border: 1px solid #E2E8F0;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #00C6A8;
+    box-shadow: 0px 10px 25px rgba(0, 114, 255, 0.12);
+}
+
+.kpi-title {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.kpi-value {
+    font-size: 36px;
+    font-weight: 700;
+    margin-top: 8px;
+
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+
+.homecard-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+
+.homecard-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+/* 3. New Light Impact Card (Broken White untuk Ringkasan Kualitas Data) */
+.impact-card {
+    background-color: var(--card-bg-light);
+    padding: 1.2rem;
+    border-radius: 18px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.impact-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 198, 168, 0.5);
+    box-shadow: 0px 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.metric-title {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.before-value {
+    color: #64748B; /* Warna teks pudar untuk data lama */
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.arrow {
+    color: var(--color-arrow);
+    font-size: 1.1rem;
+    margin: 0 0.4rem;
+}
+
+.after-value {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.delta-good {
+    color: var(--color-good);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    font-weight: 600;
+}
+
+.delta-bad {
+    color: var(--color-bad);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+.fade-in {
+    animation: fadeIn 0.8s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
